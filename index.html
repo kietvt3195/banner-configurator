@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Vinyl &amp; Signage Banner Configurator — Live Storefront &amp; Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Bar / Mode Switcher -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="5.5" cy="7.5" r="1.2" fill="currentColor"/>
+            <circle cx="18.5" cy="7.5" r="1.2" fill="currentColor"/>
+            <circle cx="5.5" cy="14.5" r="1.2" fill="currentColor"/>
+            <circle cx="18.5" cy="14.5" r="1.2" fill="currentColor"/>
+            <path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">SignCraft Studio</span>
+          <span class="brand-tag">Dynamic Banner Ordering Engine</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Application Views">
+        <button class="mode-tab active" data-view="storefront" role="tab" aria-selected="true">
+          <span class="tab-dot"></span> Storefront Configurator
+        </button>
+        <button class="mode-tab" data-view="admin" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+          </svg>
+          Admin Pricing Panel
+        </button>
+        <button class="mode-tab" data-view="backend" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          PHP / MySQL Backend
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cartOpenBtn" class="cart-pill" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span>Cart</span>
+          <span id="cartCount" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Sync Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- VIEW 1: STOREFRONT CONFIGURATOR -->
+  <main id="view-storefront" class="view active">
+    <div class="container page-wrap">
+      <div class="product-header">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span>Custom Signs</span> &rsaquo; <span>Banners</span> &rsaquo; <strong id="crumbMaterial">13oz Matte Scrim Vinyl</strong>
+          </nav>
+          <h1 id="productTitle">Custom Print Vinyl Banner</h1>
+        </div>
+        <div class="unit-switch" role="group" aria-label="Measurement unit">
+          <button type="button" class="unit-btn active" data-unit="metric">Metric (m / m&sup2;)</button>
+          <button type="button" class="unit-btn" data-unit="imperial">Imperial (ft / ft&sup2;)</button>
+        </div>
+      </div>
+
+      <div class="storefront-grid">
+        <!-- LEFT COLUMN: Live Interactive Preview + Specs + Notes -->
+        <section class="left-col">
+          <div class="preview-card">
+            <div class="preview-toolbar">
+              <span class="preview-badge">LIVE PROPORTIONAL PREVIEW</span>
+              <span id="previewMeta" class="preview-meta">3.00 m &times; 1.50 m &middot; 1 Side</span>
+            </div>
+
+            <div class="preview-stage" id="previewStage">
+              <svg id="bannerSvg" viewBox="0 0 640 420" class="banner-svg" role="img" aria-label="Dynamic custom banner preview"></svg>
+            </div>
+
+            <div class="preview-thumbs">
+              <button type="button" class="thumb-btn active" data-sample="promo">
+                <span class="thumb-swatch swatch-gold"></span>
+                <span>Promo Sale</span>
+              </button>
+              <button type="button" class="thumb-btn" data-sample="corporate">
+                <span class="thumb-swatch swatch-navy"></span>
+                <span>Event Expo</span>
+              </button>
+              <button type="button" class="thumb-btn" data-sample="blueprint">
+                <span class="thumb-swatch swatch-grid"></span>
+                <span>Spec Guide</span>
+              </button>
+              <button type="button" class="thumb-btn" data-sample="uploaded" id="thumbUploaded" disabled>
+                <span class="thumb-swatch swatch-upload"></span>
+                <span>Your Art</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Specs Bullets (Matching Client Reference) -->
+          <div class="specs-card">
+            <ul id="materialSpecsList" class="specs-list"></ul>
+            <div id="materialNotice" class="amber-note">
+              <strong>Please Note:</strong>
+              <span id="materialNoticeText">Double-sided printing is available on 18oz Heavy-Duty Blockout Vinyl.</span>
+            </div>
+            <div class="admin-hint-bar">
+              <span>Want to test dynamic pricing?</span>
+              <button type="button" class="link-btn" id="jumpAdminBtn">Open Admin Panel &amp; edit m&sup2; rates &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: 3 Stacked E-Commerce Cards (Matching Client Reference) -->
+        <section class="right-col">
+          <!-- CARD 1: Dimensions, Material, Finishing & Artwork -->
+          <div class="card">
+            <div class="form-grid">
+              <!-- Width -->
+              <label class="field-label" for="widthInput">Width</label>
+              <div class="dim-input-group">
+                <div class="input-suffix">
+                  <input type="number" id="widthInput" step="0.1" value="3.00" />
+                  <span class="suffix unit-label">m</span>
+                </div>
+                <span id="widthLimitHint" class="limit-hint">Range: 0.50 – 15.00 m</span>
+              </div>
+
+              <!-- Height -->
+              <label class="field-label" for="heightInput">Height</label>
+              <div class="dim-input-group">
+                <div class="input-suffix">
+                  <input type="number" id="heightInput" step="0.1" value="1.50" />
+                  <span class="suffix unit-label">m</span>
+                </div>
+                <span id="heightLimitHint" class="limit-hint">Range: 0.50 – 5.00 m</span>
+              </div>
+            </div>
+
+            <!-- Live Validation Banner (Hidden when valid) -->
+            <div id="dimErrorBox" class="error-banner hidden" role="alert"></div>
+
+            <!-- Area & Rate Calculation Box (Signature Feature from Reference) -->
+            <div class="calc-box">
+              <div id="calcLinePrimary" class="calc-primary">3.00 m &times; 1.50 m = 4.50 m&sup2;</div>
+              <div id="calcLineRate" class="calc-rate">$14.50 / m&sup2; &middot; Material Base: $65.25</div>
+            </div>
+
+            <div class="form-grid mt-16">
+              <!-- Print Sides -->
+              <label class="field-label" for="sidesSelect"># of Sides</label>
+              <select id="sidesSelect" class="select-control">
+                <option value="1">1 Side (Single-Sided Print)</option>
+                <option value="2">2 Sides (Double-Sided +65%)</option>
+              </select>
+
+              <!-- Material (Admin-Controlled) -->
+              <label class="field-label" for="materialSelect">Material</label>
+              <select id="materialSelect" class="select-control"></select>
+
+              <!-- Dynamic Finishing Options (Admin-Controlled) -->
+              <div id="finishingContainer" class="finishing-rows"></div>
+            </div>
+
+            <div id="oversizeNote" class="red-note hidden"></div>
+
+            <!-- Artwork Upload & Guidelines -->
+            <div class="divider"></div>
+            <div class="artwork-section">
+              <div class="artwork-header">
+                <span class="field-label-inline">Artwork / Design Guidelines</span>
+                <div class="artwork-mode-toggle">
+                  <button type="button" class="mini-pill active" data-artmode="upload">Upload Print File</button>
+                  <button type="button" class="mini-pill" data-artmode="guidelines">Artwork Guidelines</button>
+                </div>
+              </div>
+
+              <div id="artUploadPane">
+                <label class="dropzone" id="artworkDropzone" for="artworkFile">
+                  <input type="file" id="artworkFile" class="sr-only" />
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <span class="dropzone-title">Drop finished artwork here or <strong>browse</strong></span>
+                  <span id="uploadRulesText" class="dropzone-sub">Accepted: PDF, AI, EPS, PNG, JPG, TIFF &middot; Max 25 MB</span>
+                </label>
+
+                <div class="test-validation-row">
+                  <span class="muted-xs">Quick validation test:</span>
+                  <button type="button" class="tiny-btn" id="simValidFileBtn">Load Valid PDF</button>
+                  <button type="button" class="tiny-btn warn" id="simOversizeBtn">Test Oversize File</button>
+                  <button type="button" class="tiny-btn warn" id="simBadTypeBtn">Test Bad Format (.exe)</button>
+                </div>
+
+                <div id="fileStatusBox" class="file-status hidden"></div>
+              </div>
+
+              <div id="artGuidelinesPane" class="hidden">
+                <textarea id="guidelinesText" rows="3" class="text-control" placeholder="Describe headline text, brand colors, logos, or layout instructions (our pre-press team will send a digital proof before printing)..."></textarea>
+                <div class="muted-xs mt-6">Optional reference file can still be attached via the Upload tab.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2: Job Name/PO#, Quantity, Turnaround & Shipping -->
+          <div class="card">
+            <div class="job-row">
+              <div class="job-name-col">
+                <label class="field-label-top" for="jobNameInput">Job Name / PO# <span class="req">*</span></label>
+                <input type="text" id="jobNameInput" class="text-control" placeholder="e.g. Grand Opening Banner #104" value="Grand Opening Storefront Banner" />
+              </div>
+              <div class="qty-col">
+                <label class="field-label-top" for="qtyInput">Qty</label>
+                <div class="qty-stepper">
+                  <button type="button" id="qtyMinus" aria-label="Decrease quantity">&minus;</button>
+                  <input type="number" id="qtyInput" value="1" min="1" max="500" />
+                  <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <div class="job-price-col">
+                <span class="field-label-top">Line Price</span>
+                <strong id="lineItemPrice" class="price-inline">$0.00</strong>
+              </div>
+            </div>
+
+            <div class="turnaround-block">
+              <span class="field-label">Turnaround</span>
+              <div class="radio-stack">
+                <label class="radio-opt">
+                  <input type="radio" name="turnaround" value="standard" checked />
+                  <span><strong>Next Business Day</strong> <span class="muted-xs">(Cut-off 5:00 PM)</span></span>
+                  <span class="opt-price free">Free</span>
+                </label>
+                <label class="radio-opt">
+                  <input type="radio" name="turnaround" value="rush" />
+                  <span><strong>Same-Day Rush Production</strong> <span class="muted-xs">(Cut-off 12:00 PM)</span></span>
+                  <span id="rushPriceLabel" class="opt-price">+$25.00</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="shipping-block">
+              <span class="field-label">Delivery</span>
+              <div class="radio-inline-group">
+                <label class="radio-inline">
+                  <input type="radio" name="shipping" value="ship" checked />
+                  <span>Courier / Drop Ship</span>
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="shipping" value="pickup" />
+                  <span>Local Store Pickup (Free)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3: Itemized Breakdown & Add to Cart -->
+          <div class="card summary-card">
+            <div class="breakdown-list" id="priceBreakdown"></div>
+
+            <div class="summary-totals">
+              <div class="total-row">
+                <span>Subtotal</span>
+                <span id="subtotalValue">$0.00</span>
+              </div>
+              <div class="total-row grand">
+                <span>Total</span>
+                <strong id="totalValue">$0.00</strong>
+              </div>
+            </div>
+
+            <button type="button" id="addToCartBtn" class="btn-primary-full">
+              Add to Cart
+            </button>
+
+            <div class="summary-footer">
+              <button type="button" class="link-btn" id="resetConfigBtn">Reset configuration</button>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="emailProofCheck" checked />
+                <span>Send free PDF Proof before printing</span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: NO-CODE ADMIN PRICING PANEL -->
+  <main id="view-admin" class="view">
+    <div class="container page-wrap">
+      <div class="admin-header">
+        <div>
+          <span class="admin-pill">NO-CODE ADMIN CONTROL</span>
+          <h1>Pricing Tables, Size Limits &amp; Finishing Rules</h1>
+          <p class="subtitle">Edit any rate, dimension boundary, finishing surcharge, or upload rule below. Changes sync <strong>instantly</strong> to the Storefront Configurator (persisted in browser storage; wired for PHP/MySQL PDO in production).</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn-secondary" id="resetDefaultsBtn">Restore Defaults</button>
+          <button type="button" class="btn-primary" id="backToStoreBtn">Preview on Storefront &rarr;</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="admin-kpis">
+        <div class="kpi-box">
+          <span class="kpi-label">Active Materials</span>
+          <strong id="kpiMaterials">4</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Active Finishing Options</span>
+          <strong id="kpiFinishing">3</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Allowed Width / Height</span>
+          <strong id="kpiLimits">0.5–15m &times; 0.5–5m</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Artwork Limit</span>
+          <strong id="kpiUpload">25 MB</strong>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Admin Panel 1: Materials & Price Per m² -->
+        <section class="card admin-card full-span">
+          <div class="card-head">
+            <div>
+              <h2>1. Materials &amp; Price per Square Metre ($/m&sup2;)</h2>
+              <p class="muted-xs">Add, edit, or toggle materials without modifying code.</p>
+            </div>
+            <button type="button" class="btn-small" id="addMaterialBtn">+ Add Material</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Material Name</th>
+                  <th>Weight / Spec</th>
+                  <th>Rate ($/m&sup2;)</th>
+                  <th>Double-Sided OK</th>
+                  <th>Active</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminMaterialsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Admin Panel 2: Finishing Surcharges -->
+        <section class="card admin-card full-span">
+          <div class="card-head">
+            <div>
+              <h2>2. Finishing Options &amp; Surcharges</h2>
+              <p class="muted-xs">Manage Hemmed Edges, Pole Pockets, and toggle future options like Eyelets/Grommets on or off anytime.</p>
+            </div>
+            <button type="button" class="btn-small" id="addFinishingBtn">+ Add Finishing Option</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Category / Group</th>
+                  <th>Option Label</th>
+                  <th>Pricing Mode</th>
+                  <th>Surcharge ($)</th>
+                  <th>Enabled</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminFinishingBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Admin Panel 3: Size & Area Limits -->
+        <section class="card admin-card">
+          <div class="card-head">
+            <div>
+              <h2>3. Dimension &amp; Pricing Limits</h2>
+              <p class="muted-xs">Orders outside these limits are blocked automatically.</p>
+            </div>
+          </div>
+          <div class="admin-form-grid">
+            <label>Min Width (m)<input type="number" step="0.1" id="cfgMinW" /></label>
+            <label>Max Width (m)<input type="number" step="0.5" id="cfgMaxW" /></label>
+            <label>Min Height (m)<input type="number" step="0.1" id="cfgMinH" /></label>
+            <label>Max Height (m)<input type="number" step="0.5" id="cfgMaxH" /></label>
+            <label>Min Order Floor ($)<input type="number" step="1" id="cfgMinPrice" /></label>
+            <label>Oversize Alert (m&sup2;)<input type="number" step="1" id="cfgOversizeArea" /></label>
+            <label>Same-Day Rush Fee ($)<input type="number" step="1" id="cfgRushFee" /></label>
+            <label>Double-Sided Multiplier (%)<input type="number" step="5" id="cfgDoublePct" /></label>
+          </div>
+          <button type="button" class="btn-primary mt-14" id="saveLimitsBtn">Save Limits &amp; Sync Storefront</button>
+        </section>
+
+        <!-- Admin Panel 4: Artwork Upload Validation Rules -->
+        <section class="card admin-card">
+          <div class="card-head">
+            <div>
+              <h2>4. Artwork Upload Validation Rules</h2>
+              <p class="muted-xs">Control maximum file size and allowed print extensions.</p>
+            </div>
+          </div>
+          <div class="admin-form-grid single-col">
+            <label>Max Artwork File Size (MB)
+              <input type="number" step="1" min="1" max="500" id="cfgMaxMb" />
+            </label>
+            <label>Allowed Extensions (comma-separated)
+              <input type="text" id="cfgAllowedExts" placeholder="pdf, ai, eps, png, jpg, jpeg, tiff" />
+            </label>
+          </div>
+          <button type="button" class="btn-primary mt-14" id="saveUploadRulesBtn">Save Upload Rules</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: PHP / MYSQL BACKEND & DEPLOYMENT ARCHITECTURE -->
+  <main id="view-backend" class="view">
+    <div class="container page-wrap">
+      <div class="admin-header">
+        <div>
+          <span class="admin-pill">PRODUCTION HAND-OFF READY</span>
+          <h1>PHP 8 + MySQL (PDO) Drop-In Integration</h1>
+          <p class="subtitle">Clean, zero-framework PHP/MySQL backend designed to drop straight into your existing PHP site with prepared statements, server-side price recomputation, and strict MIME/size upload checks.</p>
+        </div>
+      </div>
+
+      <div class="backend-grid">
+        <div class="card">
+          <h3>MySQL Schema (`schema.sql`)</h3>
+          <pre class="code-block"><code>CREATE TABLE banner_materials (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  spec_label VARCHAR(160) NOT NULL,
+  rate_per_sqm DECIMAL(10,2) NOT NULL,
+  allow_double_sided TINYINT(1) DEFAULT 0,
+  is_active TINYINT(1) DEFAULT 1,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE banner_finishing_options (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  group_key VARCHAR(40) NOT NULL,  -- 'hem', 'pole_pocket', 'eyelets'
+  label VARCHAR(120) NOT NULL,
+  pricing_mode ENUM('flat','per_perimeter_m','per_sqm') DEFAULT 'flat',
+  surcharge DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  is_active TINYINT(1) DEFAULT 1
+);
+
+CREATE TABLE banner_settings (
+  setting_key VARCHAR(64) PRIMARY KEY,
+  setting_value VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE banner_orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  job_name VARCHAR(160) NOT NULL,
+  width_m DECIMAL(6,2) NOT NULL,
+  height_m DECIMAL(6,2) NOT NULL,
+  area_sqm DECIMAL(8,2) NOT NULL,
+  material_id INT NOT NULL,
+  finishing_json JSON NOT NULL,
+  qty INT NOT NULL DEFAULT 1,
+  calculated_total DECIMAL(10,2) NOT NULL,
+  artwork_path VARCHAR(255) NULL,
+  guidelines_text TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>Server-Side Pricing &amp; Validation (`api.php`)</h3>
+          <pre class="code-block"><code>&lt;?php
+// Server-authoritative quote &amp; order endpoint (PHP 8+ PDO)
+// Never trusts client-submitted totals: recomputes from MySQL tables.
+$area = round($widthM * $heightM, 4);
+$perimeter = 2 * ($widthM + $heightM);
+
+if ($widthM &lt; $cfg['min_w'] || $widthM &gt; $cfg['max_w'] ||
+    $heightM &lt; $cfg['min_h'] || $heightM &gt; $cfg['max_h']) {
+  http_response_code(422);
+  exit(json_encode(['error' =&gt; 'Dimensions outside allowed range.']));
+}
+
+$base = $area * (float)$material['rate_per_sqm'];
+if ($sides === 2) $base *= (1 + $cfg['double_pct'] / 100);
+
+$finishingTotal = 0.0;
+foreach ($selectedFinishing as $opt) {
+  $finishingTotal += match ($opt['pricing_mode']) {
+    'per_perimeter_m' =&gt; $perimeter * (float)$opt['surcharge'],
+    'per_sqm'         =&gt; $area * (float)$opt['surcharge'],
+    default           =&gt; (float)$opt['surcharge'],
+  };
+}
+
+$unitPrice = max($cfg['min_price'], $base + $finishingTotal);
+$total = round(($unitPrice * $qty) + $rushFee, 2);</code></pre>
+
+          <div class="deploy-steps">
+            <h4>5-Minute Deployment Checklist</h4>
+            <ol>
+              <li>Import <code>schema.sql</code> into your existing MySQL database (pre-seeded with default materials &amp; finishing).</li>
+              <li>Copy <code>api.php</code>, <code>admin_api.php</code>, and the configurator assets into your site directory.</li>
+              <li>Set your DB credentials in <code>config.php</code> and protect <code>admin_api.php</code> with your existing admin session.</li>
+              <li>Include the responsive configurator snippet inside your existing header/footer theme — zero framework conflicts.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartDrawer" class="drawer-backdrop hidden" aria-hidden="true">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Banner Order Cart</h2>
+        <button type="button" id="cartCloseBtn" class="icon-close" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cartItemsList" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div class="total-row grand">
+          <span>Order Total</span>
+          <strong id="cartGrandTotal">$0.00</strong>
+        </div>
+        <button type="button" id="checkoutDemoBtn" class="btn-primary-full mt-10">Proceed to Checkout (Demo)</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
